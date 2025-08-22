@@ -24,7 +24,6 @@ export default defineConfig({
       targets: ['defaults', 'not IE 11', 'ios >= 14', 'Android >= 7'],
     }),
   ],
-  base: './',
   // --- THIS IS THE NEW SECTION ---
   build: {
     rollupOptions: {

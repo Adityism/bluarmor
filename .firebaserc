@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "bluarmor-app"
-  }
+    "default": "dev-bluarmor-app",
+    "dev": "dev-bluarmor-app"
+  },
+  "targets": {},
+  "etags": {}
 }

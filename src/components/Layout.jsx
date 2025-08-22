@@ -4,7 +4,7 @@ import { auth } from '../firebase';
 import './Layout.css';
 
 // Import images (logoutIcon is now removed)
-import backgroundImage from '../assets/bluarmor-helmet.webp';
+import backgroundImage from '../assets/c50.webp';
 import logoImage from '../assets/logo.png';
 
 const Layout = ({ children, isLoggedIn, isWebView }) => {

@@ -1,6 +1,7 @@
-{
+
+ {
   "hosting": {
-    "site": "app-campaign-bluarmor",
+    "site": "test-browser-2025",
     "public": "dist",
     "ignore": [
       "firebase.json",
@@ -19,7 +20,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "script-src 'self' 'unsafe-inline' https://apis.google.com https://www.google.com https://www.gstatic.com; object-src 'self'; connect-src 'self' https://*.firebaseio.com https://www.googleapis.com wss://*.firebaseio.com;"
+            "value": "script-src 'self' 'unsafe-inline' https://apis.google.com https://www.google.com https://www.gstatic.com https://test-browser-2025.firebaseapp.com; object-src 'self'; connect-src 'self' https://*.firebaseio.com https://www.googleapis.com wss://*.firebaseio.com https://securetoken.googleapis.com https://test-browser-2025.firebaseapp.com;"
           }
         ]
       }
