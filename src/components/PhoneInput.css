@@ -1,0 +1,35 @@
+/* src/components/PhoneInput.css */
+
+/* 
+  Target the new class for our single, styled input.
+  These styles are copied from your `common.css` input fields for consistency.
+*/
+.custom-phone-input-single {
+    /* Make it take up the full width of its container in the form */
+    width: 100%;
+    
+    /* Apply the glassmorphism effect */
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+
+    /* Sizing and text styles */
+    padding: 1rem 1.5rem;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Style the placeholder text */
+.custom-phone-input-single::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Style the disabled state */
+.custom-phone-input-single:disabled {
+    background-color: #3a3a3a;
+    cursor: not-allowed;
+}

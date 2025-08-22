@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Test</title>
+    <style>
+        body { font-family: sans-serif; background-color: #1e1e1e; color: white; text-align: center; padding-top: 50px; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Bridge Test</h1>
+    <p id="status">Page Loaded. Attempting to contact native app...</p>
+
+    <script>
+        // This is the simplest possible test of the bridge.
+        function signalReady() {
+            const statusElement = document.getElementById('status');
+            try {
+                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeAppBridge) {
+                    statusElement.textContent = 'SUCCESS: Bridge Found! Signaling native app.';
+                    statusElement.style.color = 'lightgreen';
+                    // Send a message that the native coordinator can understand
+                    window.webkit.messageHandlers.nativeAppBridge.postMessage({ command: "log", message: "JavaScript from test.html is executing!" });
+                } else {
+                    statusElement.textContent = 'FAILURE: Bridge object not found.';
+                    statusElement.style.color = 'tomato';
+                }
+            } catch (e) {
+                statusElement.textContent = 'CRITICAL ERROR: ' + e.message;
+                statusElement.style.color = 'red';
+            }
+        }
+
+        // Run the test as soon as the page loads.
+        window.onload = signalReady;
+    </script>
+</body>
+</html>

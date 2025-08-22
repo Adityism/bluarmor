@@ -1,0 +1,307 @@
+/* src/pages/common.css */
+
+/* --- Global Styles --- */
+
+form {
+    display: flex;
+    flex-direction: column;
+    /* Increased the gap between form fields */
+    gap: 1.5rem; 
+}
+
+/* This is where the main "liquid glass" effect is applied */
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    /* --- The Glassmorphism Effect --- */
+    background-color: rgba(255, 255, 255, 0.15); /* Semi-transparent white background */
+    backdrop-filter: blur(10px);                  /* The key to the blur effect */
+    border: 1px solid rgba(255, 255, 255, 0.2);   /* Faint, glassy border */
+    
+    /* --- Other Style Adjustments --- */
+    border-radius: 50px;                          /* A slightly larger radius looks better with this effect */
+    padding: 1rem 1.5rem;                         /* Increased horizontal padding */
+    color: white;                                 /* Keep the text color white */
+    font-size: 1rem;
+    font-weight: 500;                             /* Slightly bolder text stands out better */
+}
+
+/* A pro-tip: Style the placeholder text to be less prominent */
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+form span {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: -0.5rem;
+}
+
+.register-button {
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.register-button:hover {
+    background-color: #e0e0e0;
+}
+
+.upgrade-button,
+.redeem-button {
+    /* Base styles copied from .register-button for consistency */
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    /* New styles to make it full-width and match form fields */
+    display: block; /* Makes the <a> tag behave like a div */
+    width: 100%;
+    box-sizing: border-box; /* Ensures padding is included in the width */
+    text-align: center; /* Centers the text inside the button */
+    text-decoration: none; /* Removes the browser's default underline */
+}
+
+.upgrade-button,
+.redeem-button:hover {
+    background-color: #e0e0e0;
+}
+
+/* --- Social Sign-In Page --- */
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.social-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 50px;
+    border: 1px solid #555;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    background-color: white;
+    color: black;
+}
+
+.social-button:hover {
+    background-color: #e0e0e0;
+}
+
+.social-button i {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.apple-icon {
+    background-image: url('../assets/apple.png');
+}
+
+.google-icon {
+    background-image: url('../assets/google.png');
+}
+
+.terms-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.terms-list {
+    list-style-type: none; /* Remove default bullet points */
+    padding-left: 0;
+    font-size: 0.8rem;
+    color: #ccc;
+    line-height: 1.6;
+    margin-top: 0; /* Adjusted margin */
+}
+
+/* --- UPDATED: Styling for the bottom button --- */
+.campaign-continue-button {
+    /* Inherit base styles from other full-width buttons */
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+    width: 100%;
+    
+    /* No position: absolute needed. Flexbox handles the layout. */
+    /* A small top margin creates space between it and the content above. */
+    margin-top: 2rem; 
+}
+
+.redeem-button:disabled,
+.register-button:disabled,
+.campaign-continue-button:disabled {
+    background-color: #a0a0a0; /* A greyed-out background color */
+    color: #606060; /* A darker grey for the text to maintain some contrast */
+    cursor: not-allowed; /* Show a "not allowed" cursor on hover */
+    opacity: 0.5;
+}
+
+/* --- Register Page --- */
+
+.recaptcha {
+    background-color: #1e4d2b;
+    border: 1px solid #2f7745;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+
+/* --- Offer Page --- */
+
+.copy-feedback {
+    color: #28a745; /* A nice green for success */
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    margin-bottom: 0; /* Prevent extra space below it */
+    text-align: right; /* Aligns it nicely under the icon */
+}
+
+.code-and-copy-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.copy-icon {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.copy-icon:hover {
+    opacity: 1;
+}
+
+.offer-title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.discount-card {
+    display: flex;
+    background-color: #e0e0e0;
+    border-radius: 12px;
+    padding: 1rem;
+    color: black;
+    align-items: center;
+    gap: 1rem;
+}
+
+.discount-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    font-weight: bold;
+    background-color: #3b82f6;
+    color: white;
+    padding: 2rem 0.5rem;
+    border-radius: 8px 0 0 8px;
+    margin: -1rem 0 -1rem -1rem;
+}
+
+.discount-code-container {
+    flex-grow: 1;
+}
+
+.discount-code-text {
+    color: #1a1a1a;
+    margin: 0;
+    font-weight: 600;
+}
+
+.discount-code {
+    font-size: 2rem;
+    margin: 0.5rem 0;
+    font-weight: 700;
+    color: #325A99;
+}
+
+.redeem-info {
+    color: #1a1a1a;
+    margin: 0;
+    border-top: 1px solid #ccc;
+    padding-top: 0.5rem;
+    font-weight: 600;
+}
+
+/* --- reCaptcha Styles --- */
+.recaptcha {
+    background-color: #1e4d2b;
+    border: 1px solid #2f7745;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* --- ADD THIS NEW RULE --- */
+.recaptcha-notice {
+    font-size: 0.75rem; /* Makes the font smaller (default is likely 1rem) */
+    text-align: center; /* Ensures it's centered below the form */
+    color: #aaa;         /* A lighter color to make it less prominent */
+    margin-top: 1.5rem; /* Adds some space above it */
+}
+
+/* Style the links within the notice to match */
+.recaptcha-notice a {
+    color: #ccc; /* A slightly brighter color for the links */
+    text-decoration: none; /* Removes the underline */
+}
+
+.recaptcha-notice a:hover {
+    text-decoration: underline; /* Adds underline on hover for usability */
+}
+
+
+/* --- Responsive Styles --- */
+
+@media (max-width: 768px) {
+    .hero-title, .offer-title {
+        font-size: 2.8rem;
+    }
+
+    .campaign-continue-button {
+        /* On mobile, we might want it closer to the bottom */
+        bottom: 15%;
+    }
+}
